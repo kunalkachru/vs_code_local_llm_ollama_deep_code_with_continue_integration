@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>MCP Presentation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #dbeafe, #e9d5ff);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        .content {
+            padding: 48px;
+        }
+        
+        h1 {
+            font-size: 36px;
+            font-weight: bold;
+            margin-bottom: 32px;
+            color: #1f2937;
+        }
+        
+        .slide {
+            display: none;
+            min-height: 300px;
+        }
+        
+        .slide.active {
+            display: block;
+        }
+        
+        p {
+            font-size: 20px;
+            line-height: 1.75;
+            margin-bottom: 24px;
+        }
+        
+        .box {
+            background-color: #eff6ff;
+            padding: 24px;
+            border-radius: 8px;
+            margin-top: 24px;
+        }
+        
+        .box2 {
+            background: linear-gradient(to right, #faf5ff, #eff6ff);
+            padding: 24px;
+            border-radius: 8px;
+        }
+        
+        .item {
+            background: white;
+            padding: 16px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+        
+        .card {
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .green { background-color: #f0fdf4; }
+        .blue { background-color: #eff6ff; }
+        .purple { background-color: #faf5ff; }
+        .orange { background-color: #fff7ed; }
+        
+        .controls {
+            background-color: #f9fafb;
+            padding: 24px 48px;
+            border-bottom-left-radius: 16px;
+            border-bottom-right-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .dots {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: #d1d5db;
+            padding: 0;
+            min-width: 12px;
+        }
+        
+        .dot.active {
+            background-color: #2563eb;
+        }
+        
+        .counter {
+            text-align: center;
+            padding: 16px;
+            color: #6b7280;
+            font-size: 14px;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        li {
+            font-size: 20px;
+            margin-bottom: 8px;
+        }
+        
+        h3 {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <div class="slide active">
+                <h1>What is MCP?</h1>
+                <p><strong>Model Context Protocol (MCP)</strong> is an open standard that enables AI assistants to securely connect to data sources and tools.</p>
+                <div class="box">
+                    <p style="margin-bottom: 16px;"><strong>Think of it as a universal adapter that lets AI models:</strong></p>
+                    <ul>
+                        <li>Access your local files and databases</li>
+                        <li>Connect to external services and APIs</li>
+                        <li>Use tools and execute actions</li>
+                        <li>Retrieve real-time information</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h1>How MCP Works</h1>
+                <div class="box2">
+                    <p style="font-weight: 600; margin-bottom: 16px;">The Three-Layer Architecture:</p>
+                    <div class="item">
+                        <strong style="color: #9333ea;">1. MCP Hosts</strong>
+                        <p style="margin: 8px 0 0 0; font-size: 16px;">AI applications like Claude Desktop that want to access data</p>
+                    </div>
+                    <div class="item">
+                        <strong style="color: #2563eb;">2. MCP Servers</strong>
+                        <p style="margin: 8px 0 0 0; font-size: 16px;">Programs that provide data and functionality through the standardized protocol</p>
+                    </div>
+                    <div class="item" style="margin-bottom: 0;">
+                        <strong style="color: #16a34a;">3. Data Sources</strong>
+                        <p style="margin: 8px 0 0 0; font-size: 16px;">Your actual files, databases, APIs, and services</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="slide">
+                <h1>Why MCP Matters</h1>
+                <div class="grid">
+                    <div class="card green">
+                        <h3 style="color: #166534;">For Users</h3>
+                        <p style="font-size: 16px; margin: 0;">Connect AI to your personal data and tools without custom integrations for each service</p>
+                    </div>
+                    <div class="card blue">
+                        <h3 style="color: #1e40af;">For Developers</h3>
+                        <p style="font-size: 16px; margin: 0;">Build once, work everywhere - one MCP server works with all compatible AI systems</p>
+                    </div>
+                    <div class="card purple">
+                        <h3 style="color: #6b21a8;">Security</h3>
+                        <p style="font-size: 16px; margin: 0;">You control what data AI can access through explicit permissions and local servers</p>
+                    </div>
+                    <div class="card orange">
+                        <h3 style="color: #9a3412;">Flexibility</h3>
+                        <p style="font-size: 16px; margin: 0;">Open standard means no vendor lock-in and community-driven innovation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <button id="prev">Previous</button>
+            <div class="dots">
+                <button class="dot active" id="dot0"></button>
+                <button class="dot" id="dot1"></button>
+                <button class="dot" id="dot2"></button>
+            </div>
+            <button id="next">Next</button>
+        </div>
+        
+        <div class="counter">Slide <span id="num">1</span> of 3</div>
+    </div>
+
+<script>
+var current = 0;
+var slides = document.querySelectorAll('.slide');
+var dots = document.querySelectorAll('.dot');
+var prev = document.getElementById('prev');
+var next = document.getElementById('next');
+
+function show(n) {
+    for (var i = 0; i < slides.length; i++) {
+        slides[i].classList.remove('active');
+        dots[i].classList.remove('active');
+    }
+    
+    current = n;
+    slides[current].classList.add('active');
+    dots[current].classList.add('active');
+    
+    document.getElementById('num').textContent = current + 1;
+    prev.disabled = current === 0;
+    next.disabled = current === 2;
+}
+
+prev.onclick = function() {
+    if (current > 0) {
+        show(current - 1);
+    }
+};
+
+next.onclick = function() {
+    if (current < 2) {
+        show(current + 1);
+    }
+};
+
+document.getElementById('dot0').onclick = function() {
+    show(0);
+};
+
+document.getElementById('dot1').onclick = function() {
+    show(1);
+};
+
+document.getElementById('dot2').onclick = function() {
+    show(2);
+};
+
+show(0);
+</script>
+</body>
+</html>
